@@ -1,4 +1,4 @@
-package main
+package audioanchor
 
 import (
 	"encoding/json"
@@ -6,12 +6,6 @@ import (
 	"path/filepath"
 	"testing"
 )
-
-func TestTrimLine(t *testing.T) {
-	if got := trimLine("AirPods\r\n"); got != "AirPods" {
-		t.Fatalf("trimLine() = %q, want %q", got, "AirPods")
-	}
-}
 
 func TestLoadSettingsRejectsEmptyDevices(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "settings.json")

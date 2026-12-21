@@ -7,7 +7,9 @@ again.
 ## What it does
 
 - Saves the currently selected input and output device names.
-- Checks for changes every two seconds and restores your saved choices.
+- Uses macOS Core Audio change notifications for default input/output changes and
+  audio-device connections; it does not poll on a timer.
+- Restores saved choices as soon as macOS reports a relevant device change.
 - Waits for a saved device when it is disconnected, instead of repeatedly trying
   to select a device that is not available.
 - Can run as a macOS login background service, so Terminal or VS Code does not
@@ -21,6 +23,7 @@ connect and select it, then run `remember` again.
 
 - macOS
 - Go 1.27 or later
+- Xcode Command Line Tools (for cgo and Core Audio)
 - [SwitchAudioSource](https://github.com/deweller/switchaudio-osx)
 
 Install the audio-device utility with Homebrew:
@@ -34,7 +37,7 @@ brew install switchaudio-osx
 From the project directory:
 
 ```sh
-go build -o audio-anchor .
+go build -o audio-anchor ./cmd/audio-anchor
 ```
 
 ## Quick start
@@ -52,12 +55,9 @@ Run AudioAnchor in the foreground to try it:
 ./audio-anchor run
 ```
 
-Press `Ctrl+C` to stop the foreground process. The optional interval argument
-sets the polling period in seconds:
-
-```sh
-./audio-anchor run 5
-```
+Press `Ctrl+C` to stop the foreground process. AudioAnchor registers native
+Core Audio listeners for default input/output changes and device-list changes,
+so it doesn't wake periodically to poll.
 
 ## Run automatically at login
 
